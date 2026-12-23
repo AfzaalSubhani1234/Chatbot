@@ -1,3 +1,4 @@
+
 import os
 from dotenv import load_dotenv
 from google import genai
@@ -37,13 +38,3 @@ User Question:
 
     return response.text
 
-
-question = input("Enter your question: ")
-
-try:
-    answer = ask_ai(question)
-    print("\nAI Response:\n")
-    print(answer)
-
-except Exception as e:
-    print(f"\nError: {e}")
