@@ -1,8 +1,8 @@
-
 import os
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
+
 
 load_dotenv()
 
@@ -14,7 +14,11 @@ if not api_key:
 client = genai.Client(api_key=api_key)
 
 
-def ask_ai(question: str):
+def ask_ai(question: str,history=None):
+
+    if history is None:
+        history=[]
+
     prompt = f"""
 You are an advanced AI assistant.
 
@@ -23,6 +27,9 @@ Use simple English and explain difficult concepts step by step.
 Include practical examples when helpful.
 For programming questions, provide clean and working code.
 Avoid unnecessary information.
+
+Previous Conservation:
+{history}
 
 User Question:
 {question}
